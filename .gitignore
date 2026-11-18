@@ -1,0 +1,5 @@
+scripts/registros-dns.json
+*.pem
+*.ppk
+.aws/
+credentials*
