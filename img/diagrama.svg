@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232f3e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c4fff"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#232f3e">Proyecto 1 · Librería Tinta en AWS</text>
+
+  <!-- Internet -->
+  <g transform="translate(540,62)">
+    <rect width="120" height="54" rx="27" fill="#f2f3f3" stroke="#545b64" stroke-width="2"/>
+    <text x="60" y="27" text-anchor="middle" font-size="15" font-weight="600" fill="#232f3e">Internet</text>
+    <text x="60" y="44" text-anchor="middle" font-size="11" fill="#545b64">usuarios · tu IP</text>
+  </g>
+
+  <!-- AWS cloud / region -->
+  <rect x="30" y="140" width="1140" height="600" rx="10" fill="none" stroke="#232f3e" stroke-width="2"/>
+  <rect x="30" y="140" width="250" height="30" rx="4" fill="#232f3e"/>
+  <text x="44" y="161" font-size="14" font-weight="600" fill="#fff">AWS · región us-east-1</text>
+
+  <!-- VPC -->
+  <rect x="60" y="190" width="1080" height="530" rx="8" fill="#f7f2ff" stroke="#8c4fff" stroke-width="2"/>
+  <text x="76" y="216" font-size="15" font-weight="700" fill="#8c4fff">VPC libreria-vpc · 10.0.0.0/16</text>
+  <text x="76" y="234" font-size="11" fill="#5a3a99">Resolución DNS y nombres de host DNS activados</text>
+
+  <!-- IGW on VPC border -->
+  <g transform="translate(530,166)">
+    <rect width="140" height="48" rx="6" fill="#8c4fff"/>
+    <text x="70" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">libreria-igw</text>
+    <text x="70" y="38" text-anchor="middle" font-size="11" fill="#efe6ff">Internet Gateway</text>
+  </g>
+  <line x1="600" y1="116" x2="600" y2="164" stroke="#232f3e" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Route table -->
+  <g transform="translate(860,250)">
+    <rect width="250" height="96" rx="6" fill="#fff" stroke="#8c4fff" stroke-width="1.5"/>
+    <text x="14" y="24" font-size="13" font-weight="700" fill="#232f3e">libreria-rt-publica</text>
+    <text x="14" y="46" font-size="12" fill="#232f3e">0.0.0.0/0 → libreria-igw</text>
+    <text x="14" y="66" font-size="12" fill="#232f3e">10.0.0.0/16 → local</text>
+    <text x="14" y="86" font-size="11" fill="#545b64">asociada a libreria-publica</text>
+  </g>
+  <path d="M860 290 C 760 290, 700 260, 672 214" fill="none" stroke="#8c4fff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/>
+
+  <!-- Route 53 private zone -->
+  <g transform="translate(90,250)">
+    <rect width="300" height="96" rx="6" fill="#fff" stroke="#8c4fff" stroke-width="1.5"/>
+    <text x="14" y="24" font-size="13" font-weight="700" fill="#232f3e">Route 53 · zona privada libreria.lab</text>
+    <text x="14" y="46" font-size="12" fill="#232f3e">web.libreria.lab  A  peso 80 → 10.0.1.230</text>
+    <text x="14" y="66" font-size="12" fill="#232f3e">web.libreria.lab  A  peso 20 → 10.0.1.19</text>
+    <text x="14" y="86" font-size="11" fill="#545b64">solo se resuelve dentro de la VPC</text>
+  </g>
+
+  <!-- Public subnet -->
+  <rect x="90" y="370" width="1020" height="330" rx="8" fill="#e9f7ec" stroke="#1d8102" stroke-width="2"/>
+  <text x="106" y="396" font-size="14" font-weight="700" fill="#1d8102">Subred pública libreria-publica · 10.0.1.0/24 · us-east-1a</text>
+  <text x="106" y="414" font-size="11" fill="#2e6b1f">Asignación automática de IP pública activada</text>
+
+  <!-- SG libreria-web-sg -->
+  <rect x="120" y="432" width="620" height="246" rx="6" fill="none" stroke="#dd344c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="136" y="454" font-size="13" font-weight="700" fill="#dd344c">Grupo de seguridad libreria-web-sg</text>
+  <text x="136" y="472" font-size="11" fill="#a1263a">Entrada: HTTP 80 desde 0.0.0.0/0 · SSH 22 solo desde mi IP</text>
+
+  <g transform="translate(150,494)">
+    <rect width="260" height="160" rx="6" fill="#fff" stroke="#ed7100" stroke-width="2"/>
+    <rect width="260" height="34" rx="6" fill="#ed7100"/>
+    <text x="14" y="23" font-size="14" font-weight="700" fill="#fff">EC2 libreria-web</text>
+    <text x="14" y="58" font-size="12" fill="#232f3e">Servidor 1 · nginx · user-data1.sh</text>
+    <text x="14" y="80" font-size="12" fill="#232f3e">t3.micro · Amazon Linux 2023</text>
+    <text x="14" y="102" font-size="12" fill="#232f3e">Privada 10.0.1.230</text>
+    <text x="14" y="124" font-size="12" fill="#232f3e">Pública 100.55.16.207</text>
+    <text x="14" y="146" font-size="11" fill="#545b64">peso DNS 80</text>
+  </g>
+  <g transform="translate(450,494)">
+    <rect width="260" height="160" rx="6" fill="#fff" stroke="#ed7100" stroke-width="2"/>
+    <rect width="260" height="34" rx="6" fill="#ed7100"/>
+    <text x="14" y="23" font-size="14" font-weight="700" fill="#fff">EC2 libreria-web-2</text>
+    <text x="14" y="58" font-size="12" fill="#232f3e">Servidor 2 · nginx · user-data2.sh</text>
+    <text x="14" y="80" font-size="12" fill="#232f3e">t3.micro · Amazon Linux 2023</text>
+    <text x="14" y="102" font-size="12" fill="#232f3e">Privada 10.0.1.19</text>
+    <text x="14" y="124" font-size="12" fill="#232f3e">Pública 100.58.212.240</text>
+    <text x="14" y="146" font-size="11" fill="#545b64">peso DNS 20</text>
+  </g>
+
+  <!-- SG cli -->
+  <rect x="770" y="432" width="310" height="246" rx="6" fill="none" stroke="#dd344c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="786" y="454" font-size="13" font-weight="700" fill="#dd344c">libreria-web-cli-sg</text>
+  <text x="786" y="472" font-size="11" fill="#a1263a">HTTP 80 · SSH 22 solo mi IP</text>
+  <g transform="translate(795,494)">
+    <rect width="260" height="160" rx="6" fill="#fff" stroke="#ed7100" stroke-width="2"/>
+    <rect width="260" height="34" rx="6" fill="#ed7100"/>
+    <text x="14" y="23" font-size="14" font-weight="700" fill="#fff">EC2 libreria-web-cli</text>
+    <text x="14" y="58" font-size="12" fill="#232f3e">Nivel avanzado · desplegar.sh</text>
+    <text x="14" y="80" font-size="12" fill="#232f3e">t3.micro · Amazon Linux 2023</text>
+    <text x="14" y="102" font-size="12" fill="#232f3e">user-data1.sh</text>
+    <text x="14" y="124" font-size="12" fill="#232f3e">Pública 44.215.69.184</text>
+    <text x="14" y="146" font-size="11" fill="#545b64">creada con la AWS CLI</text>
+  </g>
+
+  <!-- DNS arrows -->
+  <path d="M240 346 L 280 494" fill="none" stroke="#8c4fff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/>
+  <path d="M300 346 L 560 494" fill="none" stroke="#8c4fff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#b)"/>
+  <text x="300" y="430" font-size="11" fill="#5a3a99">80 %</text>
+  <text x="430" y="430" font-size="11" fill="#5a3a99">20 %</text>
+</svg>
