@@ -39,8 +39,9 @@
 ![Web funcionando](img/b3-web.png)
 
 ### B4. Cálculo de costes
-- Enlace de la estimación: PENDIENTE
-- Coste mensual aproximado (730 h, us-east-1, bajo demanda): t3.micro ≈ 7,59 $ + EBS gp3 8 GB ≈ 0,64 $ + IPv4 pública ≈ 3,65 $ → **≈ 11,90 $/mes** (confirmar con la calculadora)
+- Enlace de la estimación: <https://calculator.aws/#/estimate?id=814d84681deeef01b80b0d0849bf8f04e277c7d9>
+- Coste mensual (us-east-1, bajo demanda, 24/7 = 730 h): t3.micro 7,59 USD + EBS gp3 8 GB 0,64 USD → **8,23 USD/mes** (98,76 USD al año).
+- La estimación no incluye la IPv4 pública, que AWS cobra aparte (0,005 USD/h ≈ 3,65 USD/mes por instancia), ni la transferencia de datos de salida, despreciable para una web tan pequeña.
 - Cómo abaratarlo: apagar la instancia fuera del horario de la librería, o usar Savings Plans / instancias reservadas si va a estar encendida todo el año.
 
 ## 3. Nivel medio · DNS ponderado
@@ -68,8 +69,9 @@ Resultado obtenido desde `libreria-web`: **24 respuestas del Servidor 1 y 6 del 
 ![Comprobación DNS](img/m1-dig-curl.png)
 
 ### M2. Coste actualizado
-- Enlace de la estimación: PENDIENTE
-- Coste mensual aproximado: 2 servidores ≈ 23,80 $ + zona alojada Route 53 0,50 $ + consultas (despreciables) → **≈ 24,30 $/mes** (confirmar con la calculadora)
+- Enlace de la estimación: <https://calculator.aws/#/estimate?id=8e0e24f542f2e266c5fc96aba8f5282bb4c37a5e>
+- Coste mensual: 2 × (t3.micro + EBS gp3 8 GB) 16,46 USD + Route 53 zona alojada 0,50 USD + 1 millón de consultas 0,40 USD → **17,36 USD/mes**.
+- Añadir el segundo servidor duplica el coste de cómputo; el DNS privado apenas suma 0,90 USD/mes. Como en B4, no incluye las IPv4 públicas (≈ 3,65 USD/mes cada una).
 
 ## 4. Nivel avanzado · Despliegue con la CLI
 
