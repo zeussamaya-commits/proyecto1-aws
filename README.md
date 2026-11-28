@@ -2,8 +2,6 @@
 
 **Alumno:** ZAC · **Entorno:** AWS Academy Learner Lab, región us-east-1
 
-**Vídeo:** [enlace al vídeo](PENDIENTE)
-
 ## 1. Arquitectura
 
 ![Diagrama de la arquitectura](img/diagrama.png)
